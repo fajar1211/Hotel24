@@ -9,8 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LokasiRouteImport } from './routes/lokasi'
+import { Route as KontakRouteImport } from './routes/kontak'
+import { Route as KamarRouteImport } from './routes/kamar'
+import { Route as GaleriRouteImport } from './routes/galeri'
+import { Route as FasilitasRouteImport } from './routes/fasilitas'
 import { Route as IndexRouteImport } from './routes/index'
 
+const LokasiRoute = LokasiRouteImport.update({
+  id: '/lokasi',
+  path: '/lokasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontakRoute = KontakRouteImport.update({
+  id: '/kontak',
+  path: '/kontak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KamarRoute = KamarRouteImport.update({
+  id: '/kamar',
+  path: '/kamar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GaleriRoute = GaleriRouteImport.update({
+  id: '/galeri',
+  path: '/galeri',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FasilitasRoute = FasilitasRouteImport.update({
+  id: '/fasilitas',
+  path: '/fasilitas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +49,90 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fasilitas': typeof FasilitasRoute
+  '/galeri': typeof GaleriRoute
+  '/kamar': typeof KamarRoute
+  '/kontak': typeof KontakRoute
+  '/lokasi': typeof LokasiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fasilitas': typeof FasilitasRoute
+  '/galeri': typeof GaleriRoute
+  '/kamar': typeof KamarRoute
+  '/kontak': typeof KontakRoute
+  '/lokasi': typeof LokasiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fasilitas': typeof FasilitasRoute
+  '/galeri': typeof GaleriRoute
+  '/kamar': typeof KamarRoute
+  '/kontak': typeof KontakRoute
+  '/lokasi': typeof LokasiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/fasilitas' | '/galeri' | '/kamar' | '/kontak' | '/lokasi'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/fasilitas' | '/galeri' | '/kamar' | '/kontak' | '/lokasi'
+  id:
+    | '__root__'
+    | '/'
+    | '/fasilitas'
+    | '/galeri'
+    | '/kamar'
+    | '/kontak'
+    | '/lokasi'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FasilitasRoute: typeof FasilitasRoute
+  GaleriRoute: typeof GaleriRoute
+  KamarRoute: typeof KamarRoute
+  KontakRoute: typeof KontakRoute
+  LokasiRoute: typeof LokasiRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/lokasi': {
+      id: '/lokasi'
+      path: '/lokasi'
+      fullPath: '/lokasi'
+      preLoaderRoute: typeof LokasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontak': {
+      id: '/kontak'
+      path: '/kontak'
+      fullPath: '/kontak'
+      preLoaderRoute: typeof KontakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kamar': {
+      id: '/kamar'
+      path: '/kamar'
+      fullPath: '/kamar'
+      preLoaderRoute: typeof KamarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galeri': {
+      id: '/galeri'
+      path: '/galeri'
+      fullPath: '/galeri'
+      preLoaderRoute: typeof GaleriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fasilitas': {
+      id: '/fasilitas'
+      path: '/fasilitas'
+      fullPath: '/fasilitas'
+      preLoaderRoute: typeof FasilitasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,7 +145,22 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FasilitasRoute: FasilitasRoute,
+  GaleriRoute: GaleriRoute,
+  KamarRoute: KamarRoute,
+  KontakRoute: KontakRoute,
+  LokasiRoute: LokasiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
