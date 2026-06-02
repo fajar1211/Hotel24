@@ -77,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Urban Chamber Hotel — Hotel Bisnis Modern di Pusat Kota Sing" },
+      { name: "description", content: "Hotel bisnis modern untuk traveller kota di Singkawang. Kamar praktis, co-working space, dan akses strategis ke pusat kota dan bandara." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Urban Chamber Hotel — Hotel Bisnis Modern di Pusat Kota Sing" },
+      { property: "og:description", content: "Hotel bisnis modern untuk traveller kota di Singkawang. Kamar praktis, co-working space, dan akses strategis ke pusat kota dan bandara." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Urban Chamber Hotel — Hotel Bisnis Modern di Pusat Kota Sing" },
+      { name: "twitter:description", content: "Hotel bisnis modern untuk traveller kota di Singkawang. Kamar praktis, co-working space, dan akses strategis ke pusat kota dan bandara." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/eb764864-2a03-44b2-bfc4-a0ed875dbf08/id-preview-a806bcb0--fc0c7909-3ee1-484c-9e99-4ac0fa7d896a.lovable.app-1780328364747.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/eb764864-2a03-44b2-bfc4-a0ed875dbf08/id-preview-a806bcb0--fc0c7909-3ee1-484c-9e99-4ac0fa7d896a.lovable.app-1780328364747.png" },
     ],
     links: [
       {
